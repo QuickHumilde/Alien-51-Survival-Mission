@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjnfdxq3iudux"]
+
+[ext_resource type="PackedScene" uid="uid://481p7ywu5q0f" path="res://scenes/attack/projectile.tscn" id="1_opsuk"]
+[ext_resource type="Texture2D" uid="uid://c6hrkdopxjone" path="res://assets/sprites/bullets/CannonBall.png" id="2_o6nlp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i03hh"]
+atlas = ExtResource("2_o6nlp")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6bbab"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i03hh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CannonBall" instance=ExtResource("1_opsuk")]
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_6bbab")

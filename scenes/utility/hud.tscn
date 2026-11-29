@@ -1,0 +1,117 @@
+[gd_scene load_steps=7 format=3 uid="uid://dnclfeac1bk0f"]
+
+[ext_resource type="Script" uid="uid://ba0t4htsjl0m0" path="res://scenes/utility/hud.gd" id="1_kyygc"]
+[ext_resource type="Theme" uid="uid://b380oga6tlya7" path="res://assets/themes/default.tres" id="2_rn4hv"]
+[ext_resource type="Texture2D" uid="uid://c7iqbe6aeo3et" path="res://assets/sprites/ui/UnderXP.png" id="5_0cu4w"]
+[ext_resource type="Texture2D" uid="uid://b0qr1eec60hfg" path="res://assets/sprites/ui/OverXP.png" id="6_avqit"]
+[ext_resource type="Texture2D" uid="uid://c27iah5vxhubb" path="res://assets/sprites/ui/ProgressXP.png" id="7_3yuad"]
+[ext_resource type="Script" uid="uid://bsf52s2ufuqno" path="res://scenes/utility/options.gd" id="8_avqit"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_kyygc")
+
+[node name="Weapons" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 136.0
+offset_bottom = 48.0
+
+[node name="PassiveItems" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_top = 56.0
+offset_right = 136.0
+offset_bottom = 96.0
+
+[node name="Time" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="Time"]
+offset_left = 400.0
+offset_top = 8.0
+offset_right = 470.0
+offset_bottom = 32.0
+
+[node name="Minutes" type="RichTextLabel" parent="Time/Panel"]
+layout_mode = 0
+offset_left = -8.0
+offset_right = 24.0
+offset_bottom = 24.0
+theme = ExtResource("2_rn4hv")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "00:"
+horizontal_alignment = 2
+
+[node name="Seconds" type="RichTextLabel" parent="Time/Panel"]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 56.0
+offset_bottom = 24.0
+theme = ExtResource("2_rn4hv")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "00:"
+
+[node name="Msecs" type="RichTextLabel" parent="Time/Panel"]
+layout_mode = 0
+offset_left = 46.0
+offset_right = 78.0
+offset_bottom = 24.0
+theme = ExtResource("2_rn4hv")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "00:"
+
+[node name="Wave" type="RichTextLabel" parent="Time"]
+offset_left = 350.0
+offset_top = 34.0
+offset_right = 470.0
+offset_bottom = 58.0
+theme = ExtResource("2_rn4hv")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "[right]Wave 1[/right]"
+
+[node name="XP" type="TextureProgressBar" parent="."]
+unique_name_in_owner = true
+offset_top = 262.0
+offset_right = 502.0
+offset_bottom = 270.0
+max_value = 10.0
+texture_under = ExtResource("5_0cu4w")
+texture_over = ExtResource("6_avqit")
+texture_progress = ExtResource("7_3yuad")
+
+[node name="Level" type="RichTextLabel" parent="XP"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = -26.0
+offset_right = 202.0
+offset_bottom = 6.0
+theme = ExtResource("2_rn4hv")
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 24
+text = " LV 1"
+vertical_alignment = 1
+
+[node name="Options" type="HBoxContainer" parent="." node_paths=PackedStringArray("weapons", "passive_items")]
+unique_name_in_owner = true
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_avqit")
+weapons = NodePath("../Weapons")
+passive_items = NodePath("../PassiveItems")

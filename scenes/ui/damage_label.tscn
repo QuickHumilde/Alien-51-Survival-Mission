@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0rv7ws7vlj82"]
+
+[ext_resource type="Theme" uid="uid://b380oga6tlya7" path="res://assets/themes/default.tres" id="1_6lxpn"]
+[ext_resource type="Script" uid="uid://cyaqrph02wo63" path="res://scenes/ui/damage_label.gd" id="2_w1k4x"]
+
+[node name="DamageLabel" type="RichTextLabel"]
+offset_left = -50.0
+offset_top = -12.0
+offset_right = 50.0
+offset_bottom = 12.0
+pivot_offset = Vector2(50, 12)
+theme = ExtResource("1_6lxpn")
+theme_override_colors/default_color = Color(0.99483436, 0.0009237735, 0.1101153, 0.83137256)
+theme_override_colors/font_outline_color = Color(0.17254902, 0, 0, 1)
+theme_override_constants/outline_size = 3
+bbcode_enabled = true
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_w1k4x")

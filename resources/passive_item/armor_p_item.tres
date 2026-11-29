@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PassiveItem" load_steps=7 format=3 uid="uid://cuuv0eanp6vve"]
+
+[ext_resource type="Script" uid="uid://cceovea1mybk6" path="res://scripts/classes/PassiveItem.gd" id="1_yhnmm"]
+[ext_resource type="Texture2D" uid="uid://clb6vv0rywiq" path="res://assets/sprites/upgrades/ArmorUpgrade.png" id="2_jv5w3"]
+[ext_resource type="Script" uid="uid://ca2swgqasmbqc" path="res://scripts/classes/Stats.gd" id="3_ai8so"]
+
+[sub_resource type="Resource" id="Resource_30muj"]
+script = ExtResource("3_ai8so")
+description_key = "stat_armor"
+armor = 1.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_1qsgd"]
+script = ExtResource("3_ai8so")
+description_key = "stat_armor"
+armor = 2.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_bq4x6"]
+script = ExtResource("3_ai8so")
+description_key = "stat_armor"
+armor = 3.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[resource]
+script = ExtResource("1_yhnmm")
+upgrades = Array[ExtResource("3_ai8so")]([SubResource("Resource_30muj"), SubResource("Resource_1qsgd"), SubResource("Resource_bq4x6")])
+title = "Armor"
+title_key = "passive_armor"
+texture = ExtResource("2_jv5w3")
+metadata/_custom_type_script = "uid://cceovea1mybk6"

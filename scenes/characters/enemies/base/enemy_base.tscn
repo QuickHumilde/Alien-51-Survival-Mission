@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3 uid="uid://dv3batdjrl8l3"]
+
+[ext_resource type="PackedScene" uid="uid://7rhvgxjf42md" path="res://scenes/extras/shadow.tscn" id="1_d48rl"]
+[ext_resource type="Script" uid="uid://dcgi8bwb3dv1p" path="res://scenes/characters/enemies/base/enemy_base.gd" id="1_qyrn1"]
+[ext_resource type="PackedScene" uid="uid://dwcgq64dx0b2h" path="res://scenes/utility/hurtbox.tscn" id="3_uo6so"]
+[ext_resource type="PackedScene" uid="uid://cso3gt8w4qum3" path="res://scenes/utility/hitbox.tscn" id="4_h12u1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qyrn1"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"back_idle",
+"speed": 6.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"back_walk",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"front_idle",
+"speed": 6.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"front_walk",
+"speed": 10.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"side_idle",
+"speed": 6.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"side_walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x0i23"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u4p3p"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2rvwe"]
+radius = 5.0
+
+[node name="EnemyBase" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_qyrn1")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Visual"]
+show_behind_parent = true
+sprite_frames = SubResource("SpriteFrames_qyrn1")
+animation = &"back_idle"
+autoplay = "front_idle"
+
+[node name="Shadow" parent="Visual" instance=ExtResource("1_d48rl")]
+z_index = 0
+position = Vector2(0, 6.999999)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_x0i23")
+
+[node name="Hurtbox" parent="." instance=ExtResource("3_uo6so")]
+collision_layer = 4
+collision_mask = 2
+HurtBoxType = null
+
+[node name="CollisionShape2D" parent="Hurtbox" index="0"]
+shape = SubResource("CircleShape2D_u4p3p")
+
+[node name="DisableTimer" parent="Hurtbox" index="1"]
+wait_time = 0.001
+
+[node name="Hitbox" parent="." instance=ExtResource("4_h12u1")]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Hitbox" index="0"]
+shape = SubResource("CircleShape2D_2rvwe")
+
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]
+[connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]
+[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
+
+[editable path="Hurtbox"]
+[editable path="Hitbox"]

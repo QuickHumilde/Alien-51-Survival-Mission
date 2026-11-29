@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=3 uid="uid://cj8fwhecml5bg"]
+
+[ext_resource type="Script" uid="uid://btdd1p05hu6v6" path="res://scenes/maps/world_1.gd" id="1_vctbj"]
+[ext_resource type="Texture2D" uid="uid://behx7okh1pi1m" path="res://assets/Lab51-GroundTexture.png" id="1_yck3x"]
+[ext_resource type="PackedScene" uid="uid://cs5nsrjwu8dwm" path="res://scenes/utility/enemy_spawner.tscn" id="3_suxwg"]
+[ext_resource type="Script" uid="uid://csr6iua5uqu27" path="res://scripts/classes/EnemyType.gd" id="4_yck3x"]
+[ext_resource type="Resource" uid="uid://dxn7luc3v7lib" path="res://resources/enemies/jimmy.tres" id="5_vctbj"]
+[ext_resource type="Resource" uid="uid://d870kjlsi833" path="res://resources/enemies/turret.tres" id="6_vctbj"]
+
+[node name="World-1" type="Node2D"]
+script = ExtResource("1_vctbj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_yck3x")
+region_enabled = true
+region_rect = Rect2(-3617.3303, -2743.351, 10776.481, 6735.301)
+
+[node name="EnemySpawner" parent="." instance=ExtResource("3_suxwg")]
+enemy_types = Array[ExtResource("4_yck3x")]([ExtResource("5_vctbj"), ExtResource("6_vctbj")])
+
+[editable path="EnemySpawner"]

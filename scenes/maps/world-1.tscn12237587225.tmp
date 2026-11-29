@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3 uid="uid://cj8fwhecml5bg"]
+
+[ext_resource type="Texture2D" uid="uid://behx7okh1pi1m" path="res://assets/Lab51-GroundTexture.png" id="1_yck3x"]
+[ext_resource type="PackedScene" uid="uid://cjnpr7wlrvuch" path="res://scenes/characters/playable/normal_alien/normal_alien.tscn" id="2_vctbj"]
+[ext_resource type="PackedScene" uid="uid://cs5nsrjwu8dwm" path="res://scenes/utility/enemy_spawner.tscn" id="3_suxwg"]
+[ext_resource type="Script" uid="uid://cap4836bhto52" path="res://scripts/utility/spawn_info.gd" id="4_ek422"]
+[ext_resource type="PackedScene" uid="uid://fqnofr7o03h0" path="res://scenes/characters/enemies/jimmy/jimmy.tscn" id="5_q16iw"]
+
+[sub_resource type="Resource" id="Resource_pkg7o"]
+script = ExtResource("4_ek422")
+time_end = 30
+enemy = ExtResource("5_q16iw")
+enemy_num = 1
+metadata/_custom_type_script = "uid://cap4836bhto52"
+
+[node name="World-1" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_yck3x")
+region_enabled = true
+region_rect = Rect2(-3617.3303, -2743.351, 10776.481, 6735.301)
+
+[node name="NormalAlien" parent="." instance=ExtResource("2_vctbj")]
+
+[node name="EnemySpawner" parent="." instance=ExtResource("3_suxwg")]
+spawns = Array[ExtResource("4_ek422")]([SubResource("Resource_pkg7o")])
+
+[editable path="EnemySpawner"]

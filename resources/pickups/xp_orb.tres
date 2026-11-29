@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="XpOrb" load_steps=5 format=3 uid="uid://difpev58ybjf3"]
+
+[ext_resource type="Script" uid="uid://d2awfa1t2s62u" path="res://scripts/pickups/xp_orb.gd" id="1_crqwk"]
+[ext_resource type="Texture2D" uid="uid://lf7vhsq1kjmb" path="res://assets/sprites/bullets/water_stream_bullet.png" id="2_3pdil"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj85f"]
+atlas = ExtResource("2_3pdil")
+region = Rect2(0, 0, 11, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gn7ph"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cj85f")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_crqwk")
+xp = 1.0
+title = "XpOrb"
+textures = SubResource("SpriteFrames_gn7ph")
+desc = "Gains XP."
+metadata/_custom_type_script = "uid://d2awfa1t2s62u"

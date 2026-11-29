@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PassiveItem" load_steps=7 format=3 uid="uid://bqa5mlso3fnt5"]
+
+[ext_resource type="Script" uid="uid://cceovea1mybk6" path="res://scripts/classes/PassiveItem.gd" id="1_th1t4"]
+[ext_resource type="Texture2D" uid="uid://csbovs2e8y3di" path="res://assets/sprites/extras/Shadow.png" id="2_emg0o"]
+[ext_resource type="Script" uid="uid://ca2swgqasmbqc" path="res://scripts/classes/Stats.gd" id="2_uyt7k"]
+
+[sub_resource type="Resource" id="Resource_emg0o"]
+script = ExtResource("2_uyt7k")
+description_key = "stat_magnet"
+magnet = 10.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_epivm"]
+script = ExtResource("2_uyt7k")
+description_key = "stat_magnet"
+magnet = 15.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_qadry"]
+script = ExtResource("2_uyt7k")
+description_key = "stat_magnet"
+magnet = 20.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[resource]
+script = ExtResource("1_th1t4")
+upgrades = Array[ExtResource("2_uyt7k")]([SubResource("Resource_emg0o"), SubResource("Resource_epivm"), SubResource("Resource_qadry")])
+title = "Magnet"
+title_key = "passive_magnet"
+texture = ExtResource("2_emg0o")
+metadata/_custom_type_script = "uid://cceovea1mybk6"

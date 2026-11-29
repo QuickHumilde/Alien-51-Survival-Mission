@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PassiveItem" load_steps=7 format=3 uid="uid://bxri7mhxd2m0n"]
+
+[ext_resource type="Script" uid="uid://cceovea1mybk6" path="res://scripts/classes/PassiveItem.gd" id="1_82ap3"]
+[ext_resource type="Texture2D" uid="uid://bt6dvtjn3wlfd" path="res://assets/sprites/enemies/jimmy/JimmyEnemy.png" id="2_3lvjg"]
+[ext_resource type="Script" uid="uid://ca2swgqasmbqc" path="res://scripts/classes/Stats.gd" id="2_8k0no"]
+
+[sub_resource type="Resource" id="Resource_3lvjg"]
+script = ExtResource("2_8k0no")
+description_key = "stat_max_health"
+max_health = 10.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_n1t2f"]
+script = ExtResource("2_8k0no")
+description_key = "stat_max_health"
+max_health = 20.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_li244"]
+script = ExtResource("2_8k0no")
+description_key = "stat_max_health"
+max_health = 35.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[resource]
+script = ExtResource("1_82ap3")
+upgrades = Array[ExtResource("2_8k0no")]([SubResource("Resource_3lvjg"), SubResource("Resource_n1t2f"), SubResource("Resource_li244")])
+title = "Max Health"
+title_key = "passive_max_health"
+texture = ExtResource("2_3lvjg")
+metadata/_custom_type_script = "uid://cceovea1mybk6"

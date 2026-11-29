@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dng565v4fwk2e"
+
+[deps]
+
+files=["res://languages/weapons/weapons.es.translation", "res://languages/weapons/weapons.en.translation"]
+
+source_file="res://languages/weapons/weapons.csv"
+dest_files=["res://languages/weapons/weapons.es.translation", "res://languages/weapons/weapons.en.translation"]
+
+[params]
+
+compress=true
+delimiter=0

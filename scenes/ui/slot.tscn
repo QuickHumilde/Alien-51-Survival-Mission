@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://bu6826c3ixvs1"]
+
+[ext_resource type="Script" uid="uid://v356h8l806rs" path="res://scenes/ui/slot.gd" id="1_jkamp"]
+
+[node name="Slot" type="PanelContainer" groups=["hud"]]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_jkamp")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cooldown" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

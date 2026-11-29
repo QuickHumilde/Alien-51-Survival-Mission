@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BurstShot" load_steps=5 format=3 uid="uid://cdmbedxyfgx3c"]
+
+[ext_resource type="PackedScene" uid="uid://y2bwi5exu7an" path="res://scenes/attack/water_stream_bullet.tscn" id="1_xks8s"]
+[ext_resource type="Script" uid="uid://buepvt38deccg" path="res://scripts/bullets/BurstShot.gd" id="2_2d2k2"]
+[ext_resource type="Texture2D" uid="uid://wqq6xrf06s53" path="res://assets/sprites/weapons/WaterGun.png" id="3_xks8s"]
+[ext_resource type="Script" uid="uid://b7gohpu5hq8d3" path="res://scripts/classes/Upgrade.gd" id="4_s5yot"]
+
+[resource]
+script = ExtResource("2_2d2k2")
+damage = 0.5
+cooldown = 1.75
+speed = 200.0
+breakable = true
+bullet_health = 1.0
+knockback_force = 25.0
+projectile_node = ExtResource("1_xks8s")
+title = "Water Gun"
+title_key = "weapon_water_gun"
+texture = ExtResource("3_xks8s")
+metadata/_custom_type_script = "uid://buepvt38deccg"

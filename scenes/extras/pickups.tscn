@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7vkc0ud3wkwt"]
+
+[ext_resource type="Script" uid="uid://b8cuct32ndsaj" path="res://scenes/extras/pickups.gd" id="1_y4ekq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ndgpx"]
+
+[node name="Pickups" type="Area2D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_y4ekq")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ndgpx")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

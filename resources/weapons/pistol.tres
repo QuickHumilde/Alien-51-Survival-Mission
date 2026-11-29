@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SingleShot" load_steps=5 format=3 uid="uid://iobm8yuje3vm"]
+
+[ext_resource type="PackedScene" uid="uid://481p7ywu5q0f" path="res://scenes/attack/projectile.tscn" id="1_15s11"]
+[ext_resource type="Script" uid="uid://qlfwl0dm4a0" path="res://scripts/bullets/SingleShot.gd" id="2_15s11"]
+[ext_resource type="Texture2D" uid="uid://c8y5rna381voa" path="res://assets/sprites/weapons/PistolGun.png" id="3_xq21v"]
+[ext_resource type="Script" uid="uid://b7gohpu5hq8d3" path="res://scripts/classes/Upgrade.gd" id="4_i4ekl"]
+
+[resource]
+script = ExtResource("2_15s11")
+damage = 1.0
+cooldown = 1.0
+speed = 150.0
+breakable = true
+bullet_health = 2.0
+knockback_force = 20.0
+title = "Pistol"
+title_key = "weapon_pistol"
+texture = ExtResource("3_xq21v")
+metadata/_custom_type_script = "uid://qlfwl0dm4a0"

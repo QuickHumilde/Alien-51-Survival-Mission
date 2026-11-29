@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="PassiveItem" load_steps=7 format=3 uid="uid://dgy53vyucyfpf"]
+
+[ext_resource type="Script" uid="uid://cceovea1mybk6" path="res://scripts/classes/PassiveItem.gd" id="1_0tpfp"]
+[ext_resource type="Texture2D" uid="uid://c2fnca1upyhka" path="res://assets/sprites/cursors/WiiPointer.png" id="2_rd1jw"]
+[ext_resource type="Script" uid="uid://ca2swgqasmbqc" path="res://scripts/classes/Stats.gd" id="3_u8de4"]
+
+[sub_resource type="Resource" id="Resource_54xe7"]
+script = ExtResource("3_u8de4")
+description_key = "stat_area"
+area = 7.5
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_0701j"]
+script = ExtResource("3_u8de4")
+description_key = "stat_area"
+area = 15.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_2yhuw"]
+script = ExtResource("3_u8de4")
+description_key = "stat_area"
+area = 20.0
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[resource]
+script = ExtResource("1_0tpfp")
+upgrades = Array[ExtResource("3_u8de4")]([SubResource("Resource_54xe7"), SubResource("Resource_0701j"), SubResource("Resource_2yhuw")])
+title = "Area"
+title_key = "passive_area"
+texture = ExtResource("2_rd1jw")
+metadata/_custom_type_script = "uid://cceovea1mybk6"

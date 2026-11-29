@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://n8bdb3drhwtk"
+
+[deps]
+
+files=["res://languages/menu/menu.es.translation", "res://languages/menu/menu.en.translation"]
+
+source_file="res://languages/menu/menu.csv"
+dest_files=["res://languages/menu/menu.es.translation", "res://languages/menu/menu.en.translation"]
+
+[params]
+
+compress=true
+delimiter=0

@@ -1,0 +1,185 @@
+[gd_scene load_steps=21 format=3 uid="uid://csg7ydie4yhpe"]
+
+[ext_resource type="Texture2D" uid="uid://butopqeomchi5" path="res://assets/sprites/characters/base_alien/PlayerFront-Idle.png" id="1_5g4g2"]
+[ext_resource type="Script" uid="uid://dqa3cje2l73gt" path="res://scenes/ui/character_selection_screen.gd" id="1_a2gvn"]
+[ext_resource type="Texture2D" uid="uid://xdeevavqb4jo" path="res://assets/sprites/characters/swimsuit_alien/Swimsuit_Alien-FrontIdle.png" id="1_ruhb4"]
+[ext_resource type="Theme" uid="uid://b380oga6tlya7" path="res://assets/themes/default.tres" id="2_a2gvn"]
+[ext_resource type="Texture2D" uid="uid://bun6hxkx48tj6" path="res://assets/sprites/characters/pirate_alien/Pirate_Alien-FrontIdle.png" id="5_a2gvn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kajg"]
+atlas = ExtResource("1_5g4g2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6bex"]
+atlas = ExtResource("1_5g4g2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thka8"]
+atlas = ExtResource("1_5g4g2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_802rk"]
+atlas = ExtResource("1_5g4g2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bfn4v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kajg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6bex")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thka8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_802rk")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0ntq"]
+atlas = ExtResource("1_ruhb4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hui8g"]
+atlas = ExtResource("1_ruhb4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7pj5"]
+atlas = ExtResource("1_ruhb4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_838iq"]
+atlas = ExtResource("1_ruhb4")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6p1bp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b0ntq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hui8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7pj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_838iq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfn4v"]
+atlas = ExtResource("5_a2gvn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p1bp"]
+atlas = ExtResource("5_a2gvn")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkek7"]
+atlas = ExtResource("5_a2gvn")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cdnl"]
+atlas = ExtResource("5_a2gvn")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_080ej"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfn4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p1bp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkek7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cdnl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="CharacterSelectionScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_a2gvn")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(120, 72)
+zoom = Vector2(2, 2)
+
+[node name="NormalAlien" type="Node2D" parent="."]
+
+[node name="NormalAlien" type="AnimatedSprite2D" parent="NormalAlien"]
+position = Vector2(40, 56)
+sprite_frames = SubResource("SpriteFrames_bfn4v")
+autoplay = "default"
+
+[node name="StartNormal" type="Button" parent="NormalAlien"]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 56.0
+offset_bottom = 94.0
+theme = ExtResource("2_a2gvn")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[node name="SwimsuitAlien" type="Node2D" parent="."]
+position = Vector2(80, 0)
+
+[node name="SwimsuitAlien" type="AnimatedSprite2D" parent="SwimsuitAlien"]
+position = Vector2(40, 56)
+sprite_frames = SubResource("SpriteFrames_6p1bp")
+autoplay = "default"
+
+[node name="StartSwimsuit" type="Button" parent="SwimsuitAlien"]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 56.0
+offset_bottom = 94.0
+theme = ExtResource("2_a2gvn")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[node name="PirateAlien" type="Node2D" parent="."]
+position = Vector2(152, 0)
+
+[node name="PirateAlien" type="AnimatedSprite2D" parent="PirateAlien"]
+position = Vector2(40, 56)
+sprite_frames = SubResource("SpriteFrames_080ej")
+autoplay = "default"
+
+[node name="StartPirate" type="Button" parent="PirateAlien"]
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 56.0
+offset_bottom = 94.0
+theme = ExtResource("2_a2gvn")
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="NormalAlien/StartNormal" to="." method="_on_start_normal_pressed"]
+[connection signal="button_down" from="SwimsuitAlien/StartSwimsuit" to="." method="_on_start_swimsuit_button_down"]
+[connection signal="pressed" from="SwimsuitAlien/StartSwimsuit" to="." method="_on_start_swimsuit_pressed"]
+[connection signal="pressed" from="PirateAlien/StartPirate" to="." method="_on_start_pirate_pressed"]

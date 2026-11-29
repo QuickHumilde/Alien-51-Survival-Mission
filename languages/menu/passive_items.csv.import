@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b3ugjw1vcprhm"
+
+[deps]
+
+files=["res://languages/menu/passive_items.es.translation", "res://languages/menu/passive_items.en.translation"]
+
+source_file="res://languages/menu/passive_items.csv"
+dest_files=["res://languages/menu/passive_items.es.translation", "res://languages/menu/passive_items.en.translation"]
+
+[params]
+
+compress=true
+delimiter=0

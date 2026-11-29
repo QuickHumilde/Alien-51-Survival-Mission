@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvqv0lebwt0rs"]
+
+[ext_resource type="Script" uid="uid://q7w3miv88mwr" path="res://scenes/ui/passive_slot.gd" id="1_dj0t6"]
+
+[node name="PassiveSlot" type="PanelContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_dj0t6")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5

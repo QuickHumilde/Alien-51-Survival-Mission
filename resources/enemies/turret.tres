@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="Enemy" load_steps=21 format=3 uid="uid://d870kjlsi833"]
+
+[ext_resource type="Script" uid="uid://1brygqyhkt7t" path="res://scripts/classes/PickupResource.gd" id="1_7m5d5"]
+[ext_resource type="Script" uid="uid://csr6iua5uqu27" path="res://scripts/classes/EnemyType.gd" id="1_r3okr"]
+[ext_resource type="Resource" uid="uid://difpev58ybjf3" path="res://resources/pickups/xp_orb.tres" id="2_5udip"]
+[ext_resource type="Texture2D" uid="uid://c70vnk51hbatl" path="res://assets/sprites/enemies/turret_enemy/TurretEnemyWalking.png" id="2_asksf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7m5d5"]
+atlas = ExtResource("2_asksf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5udip"]
+atlas = ExtResource("2_asksf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc01i"]
+atlas = ExtResource("2_asksf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rb75"]
+atlas = ExtResource("2_asksf")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kv0ny"]
+atlas = ExtResource("2_asksf")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fttpl"]
+atlas = ExtResource("2_asksf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdqxy"]
+atlas = ExtResource("2_asksf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tm5f3"]
+atlas = ExtResource("2_asksf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjy1s"]
+atlas = ExtResource("2_asksf")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqm0m"]
+atlas = ExtResource("2_asksf")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4neg"]
+atlas = ExtResource("2_asksf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_duw8n"]
+atlas = ExtResource("2_asksf")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lyxd5"]
+atlas = ExtResource("2_asksf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erejs"]
+atlas = ExtResource("2_asksf")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_askxf"]
+atlas = ExtResource("2_asksf")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jkqmb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7m5d5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5udip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc01i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rb75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kv0ny")
+}],
+"loop": true,
+"name": &"back_walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fttpl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdqxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tm5f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjy1s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqm0m")
+}],
+"loop": true,
+"name": &"front_walk",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4neg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_duw8n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lyxd5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erejs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_askxf")
+}],
+"loop": true,
+"name": &"side_walk",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_r3okr")
+title = "Turret"
+textures = SubResource("SpriteFrames_jkqmb")
+max_hp = 3.0
+actual_hp = 3.0
+damage = 1.5
+speed = 40.0
+cost = 2.0
+unlock_wave = 3
+drops = Array[ExtResource("1_7m5d5")]([ExtResource("2_5udip")])
+metadata/_custom_type_script = "uid://csr6iua5uqu27"

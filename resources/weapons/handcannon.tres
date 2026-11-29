@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="SingleShot" load_steps=9 format=3 uid="uid://c25imtpmkdtve"]
+
+[ext_resource type="PackedScene" uid="uid://cjnfdxq3iudux" path="res://scenes/attack/cannon_ball.tscn" id="1_krqhu"]
+[ext_resource type="Script" uid="uid://qlfwl0dm4a0" path="res://scripts/bullets/SingleShot.gd" id="2_krqhu"]
+[ext_resource type="Texture2D" uid="uid://dsxsip3jbwl1g" path="res://assets/sprites/weapons/HandCannon.png" id="3_wo6u5"]
+[ext_resource type="Script" uid="uid://b7gohpu5hq8d3" path="res://scripts/classes/Upgrade.gd" id="4_qsl5w"]
+[ext_resource type="Script" uid="uid://c32nqbmc5iwaq" path="res://scripts/classes/ProjectileUpgrade.gd" id="5_rtk10"]
+
+[sub_resource type="Resource" id="Resource_0wldn"]
+script = ExtResource("5_rtk10")
+damage = 0.5
+metadata/_custom_type_script = "uid://c32nqbmc5iwaq"
+
+[sub_resource type="Resource" id="Resource_t78fu"]
+script = ExtResource("5_rtk10")
+cooldown = 0.2
+metadata/_custom_type_script = "uid://c32nqbmc5iwaq"
+
+[sub_resource type="Resource" id="Resource_1u7l5"]
+script = ExtResource("5_rtk10")
+speed = 20.0
+metadata/_custom_type_script = "uid://c32nqbmc5iwaq"
+
+[resource]
+script = ExtResource("2_krqhu")
+damage = 5.0
+cooldown = 1.0
+speed = 80.0
+knockback_force = 40.0
+projectile_node = ExtResource("1_krqhu")
+upgrades = Array[ExtResource("4_qsl5w")]([SubResource("Resource_0wldn"), SubResource("Resource_t78fu"), SubResource("Resource_1u7l5")])
+title = "HandCannon"
+title_key = "weapon_handcannon"
+texture = ExtResource("3_wo6u5")
+metadata/_custom_type_script = "uid://qlfwl0dm4a0"

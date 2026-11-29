@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cj8fwhecml5bg"]
+
+[ext_resource type="Texture2D" uid="uid://behx7okh1pi1m" path="res://assets/Lab51-GroundTexture.png" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://cjnpr7wlrvuch" path="res://scenes/characters/playable/normal_alien/normal_alien.tscn" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://fqnofr7o03h0" path="res://scenes/characters/enemies/enemy1/enemy_1.tscn" id="3_tlwt5"]
+
+[node name="World" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_fj7yv")
+region_enabled = true
+region_rect = Rect2(-3617.3303, -2743.351, 10776.481, 6735.301)
+
+[node name="NormalAlien" parent="." instance=ExtResource("2_tlwt5")]
+
+[node name="Enemy1" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(-69, -21)

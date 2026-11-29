@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="PassiveItem" load_steps=6 format=3 uid="uid://bg4blr65wgsxc"]
+
+[ext_resource type="Script" uid="uid://cceovea1mybk6" path="res://scripts/classes/PassiveItem.gd" id="1_633al"]
+[ext_resource type="Script" uid="uid://ca2swgqasmbqc" path="res://scripts/classes/Stats.gd" id="2_5eptx"]
+
+[sub_resource type="Resource" id="Resource_gf05t"]
+script = ExtResource("2_5eptx")
+description_key = "stat_recovery"
+recovery = 0.2
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_6b415"]
+script = ExtResource("2_5eptx")
+description_key = "stat_recovery"
+recovery = 0.4
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[sub_resource type="Resource" id="Resource_40c3r"]
+script = ExtResource("2_5eptx")
+description_key = "stat_recovery"
+recovery = 0.6
+metadata/_custom_type_script = "uid://ca2swgqasmbqc"
+
+[resource]
+script = ExtResource("1_633al")
+title = "Recovery"
+title_key = "passive_recovery"
+upgrades = Array[ExtResource("2_5eptx")]([SubResource("Resource_gf05t"), SubResource("Resource_6b415"), SubResource("Resource_40c3r")])
+metadata/_custom_type_script = "uid://cceovea1mybk6"

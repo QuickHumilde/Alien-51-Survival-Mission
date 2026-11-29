@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3 uid="uid://481p7ywu5q0f"]
+
+[ext_resource type="Script" uid="uid://fmegifjckxs" path="res://scenes/attack/projectile.gd" id="1_ow356"]
+[ext_resource type="Texture2D" uid="uid://dyu10c0wutn7h" path="res://assets/sprites/bullets/PistolBullet.png" id="2_ow356"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8jrqj"]
+atlas = ExtResource("2_ow356")
+region = Rect2(0, 0, 6, 4)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oeitn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8jrqj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p33it"]
+size = Vector2(10, 10)
+
+[sub_resource type="Gradient" id="Gradient_ow356"]
+offsets = PackedFloat32Array(0.020134227, 1)
+colors = PackedColorArray(0.1764706, 0.10980392, 0.15294118, 1, 0.3373631, 0.2265166, 0.2981117, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8jrqj"]
+gradient = SubResource("Gradient_ow356")
+
+[sub_resource type="Curve" id="Curve_6mlg8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.45142856, 0.48314613), 0.0, 0.0, 0, 0, Vector2(0.9657142, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_f118u"]
+curve = SubResource("Curve_6mlg8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fr71n"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 8.0
+direction = Vector3(0, 1, 0)
+initial_velocity_min = -10.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+scale_max = 2.0
+scale_curve = SubResource("CurveTexture_f118u")
+color_ramp = SubResource("GradientTexture1D_8jrqj")
+turbulence_enabled = true
+turbulence_influence_max = 0.18100001
+
+[node name="Projectile" type="Area2D" groups=["attack", "bullet"]]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_ow356")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_oeitn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_p33it")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-15, -15, 30, 30)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 50
+process_material = SubResource("ParticleProcessMaterial_fr71n")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
