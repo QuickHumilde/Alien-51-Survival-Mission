@@ -4,7 +4,7 @@ extends TextureButton
 	set(value):
 		item = value
 		$Icon.texture = value.texture
-		$RichTextLabel.text = "LVL " + str(item.level + 1)
+		$RichTextLabel.text = "---- LVL " + str(item.level + 1) + " ----"
 		update_texts()
 
 func _ready() -> void:
