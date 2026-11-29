@@ -29,34 +29,47 @@ func update_texts() -> void:
 var max_weapons: int = 6
 var max_passives: int = 6
 
+func create_slots(player: PlayableCharacter) -> void:
+	for i in max_weapons:
+		var slot = SLOT_SCENE.instantiate()
+		slot.set_player(player)
+		weapons_box.add_child(slot)
+	for i in max_passives:
+		passives_box.add_child(PASSIVE_SLOT_SCENE.instantiate())
+
 func add_weapon(weapon: Weapon, player: PlayableCharacter) -> bool:
-	if weapons_box.get_child_count() >= max_weapons:
-		return false
-	var slot = SLOT_SCENE.instantiate()
-	slot.set_player(player)
-	weapons_box.add_child(slot)
-	slot.item = weapon.duplicate()
-	return true
+	for slot in weapons_box.get_children():
+		if slot.item == null:
+			slot.item = weapon.duplicate()
+			return true
+	return false
 
 func add_passive(passive: PassiveItem) -> bool:
-	if passives_box.get_child_count() >= max_passives:
-		return false
-	var slot = PASSIVE_SLOT_SCENE.instantiate()
-	passives_box.add_child(slot)
-	slot.item = passive.duplicate()
-	return true
+	for slot in passives_box.get_children():
+		if slot.item == null:
+			slot.item = passive.duplicate()
+			return true
+	return false
 
 func get_weapons() -> Array:
-	return weapons_box.get_children().map(func(s): return s.item)
+	var items := []
+	for slot in weapons_box.get_children():
+		if slot.item != null:
+			items.append(slot.item)
+	return items
 
 func get_passives() -> Array:
-	return passives_box.get_children().map(func(s): return s.item)
+	var items := []
+	for slot in passives_box.get_children():
+		if slot.item != null:
+			items.append(slot.item)
+	return items
 
 func free_weapon_slots() -> int:
-	return max_weapons - weapons_box.get_child_count()
+	return max_weapons - get_weapons().size()
 
 func free_passive_slots() -> int:
-	return max_passives - passives_box.get_child_count()
+	return max_passives - get_passives().size()
 
 func _process(delta: float) -> void:
 	time += delta

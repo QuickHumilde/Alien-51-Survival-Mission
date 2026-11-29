@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://v356h8l806rs" path="res://scenes/ui/slot.gd" id="1_jkamp"]
 
 [node name="Slot" type="PanelContainer" groups=["hud"]]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 24.0
+offset_bottom = 24.0
+modulate = Color(1, 1, 1, 0.45)
 script = ExtResource("1_jkamp")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5

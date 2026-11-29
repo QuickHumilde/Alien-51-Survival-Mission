@@ -5,6 +5,7 @@ var player: PlayableCharacter
 @export var item: Weapon:
 	set(value):
 		item = value
+		modulate = Color.WHITE
 		$TextureRect.texture = value.texture
 		$Cooldown.wait_time = value.cooldown
 

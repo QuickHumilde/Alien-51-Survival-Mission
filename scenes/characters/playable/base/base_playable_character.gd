@@ -40,6 +40,7 @@ func _setup_inventory():
 	var limits := GameManager.characters_ids.get_limits(id)
 	$HUD.max_weapons = limits["weapons"]
 	$HUD.max_passives = limits["passives"]
+	$HUD.create_slots(self)
 
 	var loadout := GameManager.characters_ids.get_loadout(id)
 	for weapon in loadout["weapons"]:
