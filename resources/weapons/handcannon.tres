@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://c32nqbmc5iwaq"
 [resource]
 script = ExtResource("2_krqhu")
 damage = 5.0
-cooldown = 1.0
+cooldown = 2.5
 speed = 80.0
 knockback_force = 40.0
 projectile_node = ExtResource("1_krqhu")

@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" uid="uid://dwcgq64dx0b2h" path="res://scenes/utility/hurtbox.tscn" id="11_0m1v7"]
 [ext_resource type="Script" uid="uid://bcnd4c6n3yj58" path="res://scenes/characters/playable/base/stats.gd" id="11_6mwp8"]
 [ext_resource type="PackedScene" uid="uid://dnclfeac1bk0f" path="res://scenes/utility/hud.tscn" id="13_16qcq"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="99_pausem"]
 [ext_resource type="Theme" uid="uid://b380oga6tlya7" path="res://assets/themes/default.tres" id="14_rcwg3"]
 [ext_resource type="PackedScene" uid="uid://hd57c2yyufh3" path="res://scenes/extras/magnet.tscn" id="15_qghm4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="99_pausem"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l0o1s"]
 atlas = ExtResource("2_r3ahm")

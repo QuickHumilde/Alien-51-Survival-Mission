@@ -5,11 +5,11 @@ enum Pattern { SCATTER, RING, CLUSTER, STREAM }
 @export var enemy: PackedScene
 @export var enemy_types: Array[Enemy]
 
-@export var spawn_distance: float = 400.0
-@export var wave_interval: float = 12.0
+@export var spawn_distance: float = 250.0
+@export var wave_interval: float = 45.0
 @export var base_budget: float = 20.0
-@export var budget_per_wave: float = 3.0
-@export var hp_growth: float = 1.06
+@export var budget_per_wave: float = 2.0
+@export var hp_growth: float = 1.01
 @export var damage_growth: float = 0.03
 @export var speed_growth: float = 0.01
 @export var max_speed_mult: float = 1.8
