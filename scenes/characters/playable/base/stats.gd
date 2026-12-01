@@ -45,6 +45,9 @@ var level: int = 1:
 		if old_level < level:
 			xp_bar.max_value += 10
 			old_level = level 
+			var bonus = GameManager.characters_ids.get_level_stats(GameManager.selected_character)
+			for key in bonus:
+				set(key, get(key) + bonus[key])
 
 signal player_died
 
@@ -52,7 +55,7 @@ func init(new_max_hp: float):
 	pass
 	
 func get_hurt(damage: float, _area: Area2D):
-	actual_hp -= max(damage, armor, 0)
+	actual_hp -= max(damage - armor, 0.1)
 	print(actual_hp)
 	if actual_hp <= 0:
 		emit_signal("player_died")

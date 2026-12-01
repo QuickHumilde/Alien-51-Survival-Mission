@@ -1,21 +1,10 @@
 extends Node
 
 # =============================================================================
-# VARIABLES DE MÚSICA Y ESTADO
+# VARIABLES DE MÚSICA
 # =============================================================================
 
 var music_player: AudioStreamPlayer
-
-var in_shop: bool = false
-var _shop_override_active: bool = false
-var _floor_paused_pos: float = 0.0
-var _floor_music_name: String = ""
-
-var in_boss: bool = false
-var _boss_override_active: bool = false
-var _boss_paused_pos: float = 0.0
-
-var _unused_floor_tracks: Array[String] = []
 
 # =============================================================================
 # VARIABLES DE EFECTOS DE SONIDO (SFX)
@@ -32,10 +21,6 @@ var music: Dictionary = {
 	"main_menu": preload("res://assets/audio/music/ch5_lake_mono.mp3"),
 }
 
-var floor_music: Array[String] = ["floor_1", "floor_2", "floor_3", "floor_4", "floor_5"]
-var shop_music: Array[String] = ["shop_1", "shop_2"]
-var boss_music: Array[String] = ["boss_1", "boss_2"]
-
 # =============================================================================
 # INICIALIZACIÓN
 # =============================================================================
@@ -48,8 +33,6 @@ func _ready() -> void:
 
 	_setup_sfx_players()
 
-	_unused_floor_tracks = floor_music.duplicate()
-
 func _setup_sfx_players() -> void:
 	for i in range(maxi(sfx_polyphony, 1)):
 		var p := AudioStreamPlayer.new()
@@ -57,104 +40,6 @@ func _setup_sfx_players() -> void:
 		p.bus = "SFX"
 		add_child(p)
 		_sfx_players.append(p)
-
-# =============================================================================
-# CALLBACKS DE SALA
-# =============================================================================
-
-func _on_room_changed(room_type: String) -> void:
-	if room_type == "shop":
-		if in_shop: return
-		in_shop = true
-		_enter_shop_music()
-		return
-
-	if in_shop:
-		in_shop = false
-		_exit_shop_music()
-
-	if room_type == "boss":
-		if in_boss: return
-		in_boss = true
-		_enter_boss_music()
-	else:
-		if in_boss:
-			in_boss = false
-			_exit_boss_music()
-
-func _on_room_cleared() -> void:
-	if in_boss:
-		in_boss = false
-		_exit_boss_music()
-
-# =============================================================================
-# MÚSICA DE TIENDA
-# =============================================================================
-
-func _enter_shop_music() -> void:
-	if _boss_override_active and music_player.playing:
-		_boss_paused_pos = music_player.get_playback_position()
-
-	if music_player.playing:
-		_floor_paused_pos = music_player.get_playback_position()
-	else:
-		_floor_paused_pos = 0.0
-
-	play_shop_music()
-	_shop_override_active = true
-
-func _exit_shop_music() -> void:
-	if not _shop_override_active:
-		return
-
-	music_player.stop()
-	_shop_override_active = false
-
-	if in_boss:
-		_resume_boss_music()
-		return
-
-	if _floor_music_name != "":
-		play_music(_floor_music_name, true, -20.0)
-		if _floor_paused_pos > 0.0:
-			music_player.play(_floor_paused_pos)
-
-# =============================================================================
-# MÚSICA DE BOSS
-# =============================================================================
-
-func _enter_boss_music() -> void:
-	if in_shop:
-		return
-
-	if music_player.playing:
-		_floor_paused_pos = music_player.get_playback_position()
-	else:
-		_floor_paused_pos = 0.0
-
-	play_boss_music()
-	_boss_override_active = true
-
-func _resume_boss_music() -> void:
-	play_boss_music()
-	_boss_override_active = true
-	if _boss_paused_pos > 0.0:
-		music_player.play(_boss_paused_pos)
-		_boss_paused_pos = 0.0
-
-func _exit_boss_music() -> void:
-	if not _boss_override_active:
-		return
-	if in_shop:
-		return
-
-	music_player.stop()
-	_boss_override_active = false
-
-	if _floor_music_name != "":
-		play_music(_floor_music_name, true, -20.0)
-		if _floor_paused_pos > 0.0:
-			music_player.play(_floor_paused_pos)
 
 # =============================================================================
 # REPRODUCCIÓN DE MÚSICA
@@ -168,29 +53,6 @@ func play_music(music_name: String, loop := true, volume_db := 0.0) -> void:
 	music_player.stream.loop = loop
 	music_player.volume_db = volume_db
 	music_player.play()
-
-# Sistema de no repetición para música de piso
-func play_floor_music() -> void:
-	if _unused_floor_tracks.is_empty():
-		_unused_floor_tracks = floor_music.duplicate()
-
-	var index := randi_range(0, _unused_floor_tracks.size() - 1)
-	var music_name := _unused_floor_tracks[index]
-
-	_unused_floor_tracks.remove_at(index)
-
-	_floor_music_name = music_name
-	play_music(music_name, true, -20)
-
-func play_shop_music() -> void:
-	var random_index: int = randi_range(0, shop_music.size() - 1)
-	var music_name: String = shop_music[random_index]
-	play_music(music_name, true, -20) 
-
-func play_boss_music() -> void:
-	var random_index: int = randi_range(0, boss_music.size() - 1)
-	var music_name: String = boss_music[random_index]
-	play_music(music_name, true, -20)
 
 func stop_music() -> void:
 	music_player.stop()

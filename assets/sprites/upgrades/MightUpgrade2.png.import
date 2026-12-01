@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8k3i7h65kidk"
-path="res://.godot/imported/Que_te_calles.png-018af704378fae53aff8f2f2b34797ef.ctex"
+uid="uid://bcinclqsef8rk"
+path="res://.godot/imported/MightUpgrade2.png-1451693160fa450fccb44725f1d22e28.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/Que_te_calles.png"
-dest_files=["res://.godot/imported/Que_te_calles.png-018af704378fae53aff8f2f2b34797ef.ctex"]
+source_file="res://assets/sprites/upgrades/MightUpgrade2.png"
+dest_files=["res://.godot/imported/MightUpgrade2.png-1451693160fa450fccb44725f1d22e28.ctex"]
 
 [params]
 

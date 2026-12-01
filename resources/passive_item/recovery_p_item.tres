@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://ca2swgqasmbqc"
 
 [resource]
 script = ExtResource("1_633al")
+upgrades = Array[ExtResource("2_5eptx")]([SubResource("Resource_gf05t"), SubResource("Resource_6b415"), SubResource("Resource_40c3r")])
 title = "Recovery"
 title_key = "passive_recovery"
-upgrades = Array[ExtResource("2_5eptx")]([SubResource("Resource_gf05t"), SubResource("Resource_6b415"), SubResource("Resource_40c3r")])
 metadata/_custom_type_script = "uid://cceovea1mybk6"

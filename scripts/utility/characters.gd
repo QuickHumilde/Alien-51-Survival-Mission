@@ -42,10 +42,11 @@ const CHARACTERS := {
 	3: {
 		"scene": "res://scenes/characters/playable/pirate_alien/pirate_alien.tscn",
 		"weapons": ["res://resources/weapons/handcannon.tres"],
-		"passives": ["res://resources/passive_item/magnet_p_item.tres"],
+		"passives": ["res://resources/passive_item/might_p_item.tres"],
 		"max_weapons": 2,
 		"max_passives": 5,
 		"stats": {"movement_speed": 65.0},
+		"level_stats": {"might": 0.01},
 	},
 }
 
@@ -89,3 +90,6 @@ func get_loadout(id: int) -> Dictionary:
 	for path in data["passives"]:
 		passives.append(load(path))
 	return {"weapons": weapons, "passives": passives}
+
+func get_level_stats(id: int) -> Dictionary:
+	return _get_data(id).get("level_stats", {})
